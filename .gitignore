@@ -2,3 +2,4 @@ rcmd.ini
 rcmd.log
 bin/
 obj/
+dist/

@@ -16,12 +16,24 @@ Letters are physical keys, so they work in any layout. Right Alt + U is left alo
 layout. Other right Alt + letter characters are not available while rcmd runs; the settings can leave more letters alone,
 or use right Win instead. Pressed alone, right Win still opens Start.
 
+## Download
+
+Get `rcmd.exe` from the [latest release](https://github.com/andriyor/rcmd-windows/releases/latest) and run it: nothing to
+install, for 64-bit Windows 10 and 11. Put it in a folder where it can stay before turning on "Start rcmd with Windows" in
+the settings.
+
+Windows may warn that it protected your PC, because the file is not signed: choose More info > Run anyway.
+
 ## Build and run
 
 Needs Windows 10 or 11 (64-bit) and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
     dotnet build src -c Release
     src\bin\Release\net10.0-windows\rcmd.exe
+
+To get a single `dist\rcmd.exe` that also runs on PCs without .NET (about 70 MB):
+
+    dotnet publish src -p:PublishProfile=SingleFile
 
 Settings are in `%APPDATA%\rcmd\settings.json`; another file can be given as an argument. If a window ever fails to come
 forward, `settings.log` next to it says when and which. rcmd sees every key, as any program with such shortcuts must, but
