@@ -50,6 +50,20 @@ only looks for its own: nothing typed is stored or sent.
 
 `src/rcmd.ico` is drawn by `tools/make-icon.ps1`, from the same sign as rcmd-kde's icon.
 
+## Technical decisions
+
+- **Right Alt is never blocked, only the letters pressed with it.** AltGr characters and other shortcuts keep working, and
+  the key cannot get stuck.
+- **Right Win is blocked,** or right Win + L would lock the PC. Other shortcuts with it are passed on as left Win.
+- **The keyboard hook has a thread of its own,** so a busy window of rcmd never slows down typing.
+- **rcmd keeps its own order of recently used windows.** The order Windows gives puts always-on-top windows first, and
+  then apps with the same letter would not take turns.
+- **An empty mouse event is sent before each switch.** Windows only lets the program behind the latest input change the
+  focus; without it, the taskbar button may just flash.
+- **Automatic letters come from the program's file name,** not its title, so they are the same in every language.
+- **The rules are shared with rcmd-kde:** both versions run the same `switching.json`, so they behave alike.
+- **The download has .NET inside.** That makes it about 70 MB, but there is nothing else to install.
+
 ## Known limits
 
 - Doesn't work while an administrator window is focused, unless it also runs as administrator.
