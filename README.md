@@ -50,6 +50,27 @@ only looks for its own: nothing typed is stored or sent.
 
 `src/rcmd.ico` is drawn by `tools/make-icon.ps1`, from the same sign as rcmd-kde's icon.
 
+## Todo
+
+Enhancements, most useful first. Those marked * are planned for [rcmd-kde](https://github.com/andriyor/rcmd-kde#todo) too.
+
+- [ ] Search while holding right Alt: keep typing to narrow down, so Z, E, D goes straight to Zed instead of Zen *
+- [ ] Go to windows on other virtual desktops, instead of launching the app again
+- [ ] Give web apps installed from a browser their own letter
+- [ ] Pick an app in the overlay with a number or Tab *
+- [ ] Right Alt + `` ` `` cycles the current app's windows, whatever its letter is set to; Shift goes backwards *
+- [ ] Right Alt + `-` hides apps, right Alt + `=` opens the app list *
+- [ ] Filter field and window counts in the app list *
+- [ ] Single App Mode: hide all other apps when switching *
+
+Project:
+
+- [ ] Test with several monitors, in dark mode, and after sleep and unlocking
+- [ ] Demo video and screenshots in the README
+- [ ] Build and test on GitHub Actions, and make releases from there
+- [ ] Publish to winget
+- [ ] Sign `rcmd.exe`, so Windows shows no warning
+
 ## Technical decisions
 
 - **Right Alt is never blocked, only the letters pressed with it.** AltGr characters and other shortcuts keep working, and
