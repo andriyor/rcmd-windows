@@ -29,13 +29,12 @@ only looks for its own: nothing typed is stored or sent.
 
 ## How it works
 
-| File in `src` | Does |
+| In `src` | Does |
 |---|---|
-| `KeyboardHook.cs`, `KeyTracker.cs` | Catches the keys on a thread of its own; decides which are ours |
-| `Engine.cs` | The letter and switching rules, without anything specific to Windows |
-| `Desktop.cs` | Finds, focuses and hides windows |
-| `Controller.cs` | Ties them together and saves the settings |
-| `Popup`, `Overlay`, `SettingsWindow`, `TrayIcon` | What you see |
+| `Core` | The letter and switching rules, the settings, and which keys are ours. Nothing specific to Windows, so it can be tested |
+| `Platform` | Catches the keys, on a thread of its own; finds, focuses and hides windows; lists installed apps |
+| `UI` | Tray icon and its list, overlay, settings window |
+| `Controller.cs` | Ties them together |
 
 ## Known limits
 
@@ -55,5 +54,5 @@ don't touch the keyboard for 20 seconds.
 
 ## The prototype
 
-`rcmd.ahk` and `lib` are the AutoHotkey prototype this grew from, with the same rules but no overlay or settings window.
-Its settings are in `rcmd.ini`. Run only one of the two at a time.
+`prototype` is the AutoHotkey version this grew from, with the same rules but no overlay or settings window. Open
+`prototype\rcmd.ahk` to run it; its settings are in `rcmd.ini` next to it. Run only one of the two at a time.

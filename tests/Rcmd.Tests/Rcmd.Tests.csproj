@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../src/Engine.cs;../../src/Settings.cs;../../src/KeyTracker.cs" />
+    <Compile Include="../../src/Core/*.cs" />
     <None Include="../switching.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

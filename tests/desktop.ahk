@@ -158,7 +158,7 @@ StartRcmd(trigger, whenFocused) {
     }
     FileAppend("[settings]`ntrigger=" trigger "`nwhenFocused=" whenFocused "`n[assignments]`nz=zen|" dir
         "\zen.exe`n", ini, "UTF-16")
-    Run('"' A_AhkPath '" "' A_ScriptDir '\..\rcmd.ahk" "' ini '"', , , &rcmdPid)
+    Run('"' A_AhkPath '" "' A_ScriptDir '\..\prototype\rcmd.ahk" "' ini '"', , , &rcmdPid)
     Sleep(800)
 }
 

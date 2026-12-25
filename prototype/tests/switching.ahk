@@ -1,10 +1,10 @@
 ; Runs rcmd-kde's shared switching cases against lib\Engine.ahk with a simulated desktop.
-; Usage: AutoHotkey64.exe /ErrorStdOut tests\switching.ahk [path to switching.json]
+; Usage: AutoHotkey64.exe /ErrorStdOut prototype\tests\switching.ahk [path to switching.json]
 #Requires AutoHotkey v2.0
 #Include ..\lib\Engine.ahk
 #Include Json.ahk
 
-casesPath := A_Args.Length ? A_Args[1] : A_ScriptDir "\switching.json"
+casesPath := A_Args.Length ? A_Args[1] : A_ScriptDir "\..\..\tests\switching.json"
 cases := ParseJson(FileRead(casesPath, "UTF-8"))
 passed := failed := skipped := 0
 
