@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
 namespace Rcmd;
@@ -53,10 +54,10 @@ public partial class AppList : UserControl
     private void OnAction(object sender, RoutedEventArgs e)
     {
         var item = ItemOf(sender);
-        var menu = new ContextMenu { PlacementTarget = (Button)sender };
+        var menu = new ContextMenu { PlacementTarget = (Button)sender, Placement = PlacementMode.Bottom };
         foreach (var (value, text) in Actions.Prepend((null, "Same as in the settings")))
         {
-            var entry = new MenuItem { Header = text, IsChecked = item.Action == value };
+            var entry = new MenuItem { Header = text, IsCheckable = true, IsChecked = item.Action == value };
             entry.Click += (_, _) => Controller.SetAction(item.Letter!.Value, value);
             menu.Items.Add(entry);
         }
