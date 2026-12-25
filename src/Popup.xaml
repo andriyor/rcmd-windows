@@ -1,0 +1,13 @@
+<Window x:Class="Rcmd.Popup" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Rcmd"
+        Title="rcmd" Width="380" Height="520" ResizeMode="NoResize" WindowStyle="None" ShowInTaskbar="False" Topmost="True">
+  <DockPanel Margin="12">
+    <DockPanel DockPanel.Dock="Top" Margin="4,0,0,10">
+      <Button DockPanel.Dock="Right" Click="OnSettings" ToolTip="Settings" AutomationProperties.Name="Settings"
+              Content="&#xE713;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" Width="36" Height="32" Padding="0"/>
+      <CheckBox x:Name="Enabled" Click="OnEnabled" VerticalAlignment="Center"/>
+    </DockPanel>
+    <TextBlock x:Name="Hint" DockPanel.Dock="Bottom" Margin="4,10,4,0" TextWrapping="Wrap" FontSize="12" Opacity="0.75"/>
+    <local:AppList x:Name="Apps" ShowState="True"/>
+  </DockPanel>
+</Window>

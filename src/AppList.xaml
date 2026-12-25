@@ -1,0 +1,55 @@
+<UserControl x:Class="Rcmd.AppList" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Visible"/>
+    <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Width" Value="30"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="4,0,0,0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+  </UserControl.Resources>
+  <ListBox x:Name="List" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch"
+           ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.ScrollUnit="Pixel">
+    <ListBox.ItemTemplate>
+      <DataTemplate>
+        <Grid Background="Transparent" MouseLeftButtonUp="OnRowClick">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Image Source="{Binding Icon}" Width="26" Height="26" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel Grid.Column="1" Margin="12,0,4,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="State" Text="Not running" FontSize="11" Opacity="0.65" Visibility="Collapsed"/>
+          </StackPanel>
+          <Button x:Name="ActionButton" Grid.Column="2" Style="{StaticResource IconButton}" Content="&#xE70D;" Click="OnAction"
+                  ToolTip="When already focused" AutomationProperties.Name="When already focused"
+                  Visibility="{Binding Assigned, Converter={StaticResource Visible}}"/>
+          <Button x:Name="RemoveButton" Grid.Column="3" Style="{StaticResource IconButton}" Content="&#xE711;" Click="OnRemove"
+                  ToolTip="Remove the letter" AutomationProperties.Name="Remove the letter"
+                  Visibility="{Binding Assigned, Converter={StaticResource Visible}}"/>
+          <Button x:Name="LetterButton" Grid.Column="4" Click="OnLetter" Width="34" Height="30" Padding="0" Margin="4,0,0,0"
+                  FontWeight="Bold" ToolTip="Change the letter" AutomationProperties.Name="Change the letter"
+                  Loaded="OnLetterLoaded" DataContextChanged="OnLetterChanged"/>
+        </Grid>
+        <DataTemplate.Triggers>
+          <MultiDataTrigger>
+            <MultiDataTrigger.Conditions>
+              <Condition Binding="{Binding Running}" Value="False"/>
+              <Condition Binding="{Binding ShowState, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True"/>
+            </MultiDataTrigger.Conditions>
+            <Setter TargetName="State" Property="Visibility" Value="Visible"/>
+          </MultiDataTrigger>
+        </DataTemplate.Triggers>
+      </DataTemplate>
+    </ListBox.ItemTemplate>
+  </ListBox>
+</UserControl>
