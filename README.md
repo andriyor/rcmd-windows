@@ -3,6 +3,8 @@
 Hold right Alt and press a letter to focus an app, or launch it if it isn't running.
 The Windows version of [rcmd-kde](https://github.com/andriyor/rcmd-kde), with the same rules.
 
+https://github.com/user-attachments/assets/6611e77c-57e7-4e14-bcbb-7f7c1d1ddd69
+
 ![Overlay with app letters](https://github.com/user-attachments/assets/0fb0458e-3c38-44cb-8907-fd2778f4309a)
 
 - **Automatic letters:** every running app gets the first letter of its program name: `chrome.exe` is C, and Edge is M,
@@ -76,7 +78,6 @@ Enhancements, most useful first. Those marked * are planned for [rcmd-kde](https
 Project:
 
 - [ ] Test with several monitors, in dark mode, and after sleep and unlocking
-- [ ] Demo video in the README
 - [ ] Build and test on GitHub Actions, and make releases from there
 - [ ] Publish to winget
 - [ ] Sign `rcmd.exe`, so Windows shows no warning
