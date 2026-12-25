@@ -3,6 +3,8 @@
 Hold right Alt and press a letter to focus an app, or launch it if it isn't running.
 The Windows version of [rcmd-kde](https://github.com/andriyor/rcmd-kde), with the same rules.
 
+![Overlay with app letters](https://github.com/user-attachments/assets/0fb0458e-3c38-44cb-8907-fd2778f4309a)
+
 - **Automatic letters:** every running app gets the first letter of its program name: `chrome.exe` is C, and Edge is M,
   because its program is `msedge.exe`. Apps with the same letter take turns, starting with the assigned one.
 - **Assign a letter:** right Alt + Shift + letter (or right Alt + right Ctrl + letter) gives it to the focused app;
@@ -15,6 +17,14 @@ The Windows version of [rcmd-kde](https://github.com/andriyor/rcmd-kde), with th
 Letters are physical keys, so they work in any layout. Right Alt + U is left alone, for typing `ґ` in the Ukrainian
 layout. Other right Alt + letter characters are not available while rcmd runs; the settings can leave more letters alone,
 or use right Win instead. Pressed alone, right Win still opens Start.
+
+## App list and settings
+
+<img src="https://github.com/user-attachments/assets/2ce3f778-6fc6-422e-a194-6e0c879f7147" alt="App list, opened from the tray icon" width="280">
+
+<img src="https://github.com/user-attachments/assets/adb65460-6284-4465-8821-3c68f0e254c7" alt="Settings: General" width="500">
+
+<img src="https://github.com/user-attachments/assets/8686f98e-fbd6-442a-91ec-e9bac7f7793e" alt="Settings: Apps" width="500">
 
 ## Download
 
@@ -66,7 +76,7 @@ Enhancements, most useful first. Those marked * are planned for [rcmd-kde](https
 Project:
 
 - [ ] Test with several monitors, in dark mode, and after sleep and unlocking
-- [ ] Demo video and screenshots in the README
+- [ ] Demo video in the README
 - [ ] Build and test on GitHub Actions, and make releases from there
 - [ ] Publish to winget
 - [ ] Sign `rcmd.exe`, so Windows shows no warning
