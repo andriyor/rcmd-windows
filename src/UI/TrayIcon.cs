@@ -1,5 +1,5 @@
 using System.Drawing;
-using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using Forms = System.Windows.Forms;
 
 namespace Rcmd;
@@ -41,28 +41,34 @@ public sealed class TrayIcon : IDisposable
         old?.Dispose();
     }
 
-    // A key with an R, grey while paused: readable on light and dark taskbars
+    // The app's own icon, grey while paused
     private static Icon Draw(bool on)
     {
-        using var bitmap = new Bitmap(32, 32);
-        using (var g = Graphics.FromImage(bitmap))
+        using var stream = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/rcmd;component/rcmd.ico")).Stream;
+        var color = new Icon(stream, Forms.SystemInformation.SmallIconSize);
+        if (on) return color;
+
+        using (color)
+        using (var source = color.ToBitmap())
+        using (var grey = new Bitmap(source.Width, source.Height))
         {
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
-            using var shape = new GraphicsPath();
-            foreach (var (x, y, angle) in new[] { (1, 1, 180), (19, 1, 270), (19, 19, 0), (1, 19, 90) })
-                shape.AddArc(x, y, 12, 12, angle, 90);
-            shape.CloseFigure();
-            using var fill = new SolidBrush(on ? Color.FromArgb(61, 142, 233) : Color.FromArgb(128, 128, 128));
-            g.FillPath(fill, shape);
-            using var font = new Font("Segoe UI", 20, FontStyle.Bold, GraphicsUnit.Pixel);
-            using var centered = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            g.DrawString("R", font, Brushes.White, new RectangleF(0, 0, 33, 33), centered);
+            using (var g = Graphics.FromImage(grey))
+            using (var attributes = new ImageAttributes())
+            {
+                // Every channel becomes the brightness
+                float[] r = [0.3f, 0.3f, 0.3f, 0, 0], gr = [0.59f, 0.59f, 0.59f, 0, 0], b = [0.11f, 0.11f, 0.11f, 0, 0];
+                attributes.SetColorMatrix(new ColorMatrix([r, gr, b, [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]));
+                g.DrawImage(source, new Rectangle(0, 0, grey.Width, grey.Height), 0, 0, source.Width, source.Height,
+                    GraphicsUnit.Pixel, attributes);
+            }
+            nint handle = grey.GetHicon();
+            try
+            {
+                using var borrowed = Icon.FromHandle(handle);
+                return (Icon)borrowed.Clone(); // a copy that owns its handle
+            }
+            finally { Native.DestroyIcon(handle); }
         }
-        nint handle = bitmap.GetHicon();
-        using var borrowed = Icon.FromHandle(handle);
-        var copy = (Icon)borrowed.Clone();
-        return copy;
     }
 
     public void Dispose()

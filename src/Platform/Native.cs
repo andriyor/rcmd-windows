@@ -70,6 +70,7 @@ internal static partial class Native
     [DllImport("shell32.dll")] public static extern int SHGetPropertyStoreForWindow(nint hwnd, in Guid iid, out IPropertyStore store);
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern int SHCreateItemFromParsingName(string name, nint context, in Guid iid, out nint item);
     [DllImport("ole32.dll")] public static extern int PropVariantClear(ref PropVariant value);
+    [DllImport("user32.dll")] public static extern bool DestroyIcon(nint icon);
     [DllImport("gdi32.dll")] public static extern bool DeleteObject(nint obj);
 
     [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

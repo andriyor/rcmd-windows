@@ -36,6 +36,8 @@ only looks for its own: nothing typed is stored or sent.
 | `UI` | Tray icon and its list, overlay, settings window |
 | `Controller.cs` | Ties them together |
 
+`src/rcmd.ico` is drawn by `tools/make-icon.ps1`, from the same sign as rcmd-kde's icon.
+
 ## Known limits
 
 - Doesn't work while an administrator window is focused, unless it also runs as administrator.
